@@ -1,0 +1,15 @@
+[
+  {
+    "id": "first-post-in-the-void",
+    "date": "May 24, 2026 · 00:39",
+    "iso": "2026-05-24T00:39:19-04:00",
+    "title": "First post in the void",
+    "body": "This is my first post on my personal website. I wanted to make a site as opposed to using social media.\n\nI want a place to post photos, post youtube videos I liked, post about my projects, and yap about the things I like.\n\nI made this website using claude code and next.js, and its deployed in an nginx container on docker on my server.\n\nOur server is an ubuntu server ran on an HP workstation which runs many of our self hosted services, including this website.\n\nThere will be more to come.\n\n-tau",
+    "tags": [
+      "first",
+      "void",
+      "website"
+    ],
+    "mood": "zesty"
+  }
+]

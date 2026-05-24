@@ -1,0 +1,44 @@
+[
+  {
+    "label": "github",
+    "handle": "@JE521",
+    "url": "https://github.com/JE521",
+    "icon": "github"
+  },
+  {
+    "label": "discord",
+    "handle": "JadinglioStrain",
+    "url": "#",
+    "icon": "discord"
+  },
+  {
+    "label": "youtube",
+    "handle": "@mr.alreadyvapedbud8720",
+    "url": "https://www.youtube.com/@mr.alreadyvapedbud8720",
+    "icon": "youtube"
+  },
+  {
+    "label": "soundcloud",
+    "handle": "Jadinglio Strain",
+    "url": "https://soundcloud.com/jadon-etuale",
+    "icon": "soundcloud"
+  },
+  {
+    "label": "email",
+    "handle": "jadon.etuale@htcusainc.info",
+    "url": "mailto:jadon.etuale@htcusainc.info",
+    "icon": "email"
+  },
+  {
+    "label": "rss",
+    "handle": "feed.xml",
+    "url": "/feed.xml",
+    "icon": "rss"
+  },
+  {
+    "label": "linkedin",
+    "handle": "@jadon-etuale",
+    "url": "https://www.linkedin.com/in/jadon-etuale-b30000358/",
+    "icon": "linkedin"
+  }
+]

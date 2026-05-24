@@ -1,0 +1,37 @@
+[
+  {
+    "heading": "personal sites worth your time",
+    "items": [
+      {
+        "label": "CDO website",
+        "url": "https://www.uacyber.org/",
+        "note": "the official website of the CDO at UAlbany."
+      },
+      {
+        "label": "Samoa Mo Samoa",
+        "url": "https://fsmtaua.neocities.org/about",
+        "note": "information on how the land titles registration act of 2008 fucks us over"
+      }
+    ]
+  },
+  {
+    "heading": "tools i use",
+    "items": [
+      {
+        "label": "kicad",
+        "url": "https://www.kicad.org",
+        "note": "schematics, pcb"
+      },
+      {
+        "label": "vcv rack",
+        "url": "https://vcvrack.com",
+        "note": "modular synth in software"
+      },
+      {
+        "label": "openSCAD",
+        "url": "https://openscad.org",
+        "note": "code-driven 3d models"
+      }
+    ]
+  }
+]

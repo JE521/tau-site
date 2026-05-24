@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * tau — base stylesheet
+ *
+ * Color palette and font system live here. Tailwind 4 reads the @theme block
+ * below to generate utility classes — so `bg-void`, `text-purple`, `shadow-glow`
+ * all just work in JSX without you ever editing tailwind.config.
+ *
+ * Hex values are intentional. Use the CSS vars directly (`var(--purple)`) when
+ * you need transparency math in custom CSS, and use the Tailwind utilities
+ * (`text-purple`) inside components.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* core surfaces */
+  --void:        #0a0612;   /* page background — near-black with a purple undertone */
+  --surface:     #1a0f2e;   /* cards, panels, anything sitting on top of the void */
+  --surface-2:   #261642;   /* hover state, secondary surfaces, dropdown menus */
+
+  /* accents */
+  --purple:      #8021DE;   /* PRIMARY — links, headlines, the dominant accent */
+  --pink:        #FF2E97;   /* HOT accent — hover, active, "live" indicators */
+  --cyan:        #00E5FF;   /* secondary accent — use sparingly */
+
+  /* type */
+  --text:        #E0D4FF;   /* body text — soft lavender, not pure white */
+  --text-muted:  #6B5B8A;   /* timestamps, metadata, secondary text */
+
+  /* effects */
+  --glow:        rgba(128, 33, 222, 0.4);   /* purple text/box shadow */
+  --glow-pink:   rgba(255, 46, 151, 0.35);  /* pink glow for hovers and "live" */
+  --glow-cyan:   rgba(0, 229, 255, 0.3);    /* cyan glow, used rarely */
+
+  /* grid lines for the perspective floor */
+  --grid-line:   rgba(128, 33, 222, 0.35);
+}
+
+/* Tell Tailwind about our tokens so utilities like `bg-void`, `text-text`,
+ * `shadow-glow` exist. Anything you add here becomes a class. */
+@theme inline {
+  --color-void:        var(--void);
+  --color-surface:     var(--surface);
+  --color-surface-2:   var(--surface-2);
+  --color-purple:      var(--purple);
+  --color-pink:        var(--pink);
+  --color-cyan:        var(--cyan);
+  --color-text:        var(--text);
+  --color-text-muted:  var(--text-muted);
+
+  /* These reference the variables next/font sets on <html>. If next/font
+   * isn't available, the fallbacks keep us alive. */
+  --font-mono:    var(--font-jetbrains), ui-monospace, "Courier New", monospace;
+  --font-sans:    var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-pixel:   var(--font-vt323), "Courier New", monospace;
+
+  /* glow box-shadows — applied via `shadow-glow`, `shadow-glow-pink`, etc */
+  --shadow-glow:        0 0 24px var(--glow);
+  --shadow-glow-pink:   0 0 24px var(--glow-pink);
+  --shadow-glow-cyan:   0 0 24px var(--glow-cyan);
+}
+
+/* ─── base layer ──────────────────────────────────────────────────────────── */
+
+html, body {
+  background: var(--void);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  /* Background is intentionally a solid void color — tau prefers it that way.
+   * If you later change your mind, drop a quiet purple tile into
+   * /public/tile.gif and uncomment the lines below.
+   *
+   *   background-image: url("/tile.gif");
+   *   background-repeat: repeat;
+   *   background-attachment: fixed;
+   *   background-blend-mode: multiply;
+   *
+   * Good sources for tiles:
+   *   internetbee.neocities.org/graphics/patterns
+   *   rivendell.neocities.org/backgrounds/
+   *   pixelmoondust.neocities.org/archives/archivedtiles
+   */
+}
+
+/* Selection — pink on void, classic */
+::selection {
+  background: var(--pink);
+  color: var(--void);
+  text-shadow: none;
+}
+
+/* Scrollbar styling — keep it on theme */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border: 2px solid var(--void);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--purple); }
+
+/* Focus rings — keep them visible but match the palette */
+*:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
+/* ─── helpers ─────────────────────────────────────────────────────────────── */
+
+/* Gradient text used on headlines. Apply with `.text-grad`. */
+.text-grad {
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-grad-cyan {
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* A 1px gradient divider — drop in between sections. */
+.divider {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--purple) 35%,
+    var(--pink) 65%,
+    transparent 100%
+  );
+  opacity: 0.7;
+}
+
+/* CRT-bleed style soft glow on headlines */
+.glow-text {
+  text-shadow:
+    0 0 8px var(--glow),
+    0 0 18px var(--glow);
+}
+.glow-text-pink {
+  text-shadow:
+    0 0 8px var(--glow-pink),
+    0 0 18px var(--glow-pink);
+}
+
+/* ─── the grid floor ──────────────────────────────────────────────────────── *
+ * A CSS-only perspective grid. Drop <div class="grid-floor" /> inside any
+ * container with `position: relative` and it'll paint vaporwave horizon lines.
+ * Two backgrounds (vertical + horizontal lines) projected through `perspective`.
+ * Tweak `--grid-rows` / `--grid-cols` to scale density.
+ */
+.grid-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 220px;
+  pointer-events: none;
+  perspective: 400px;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  mask-image: linear-gradient(to top, black 30%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 30%, transparent 100%);
+}
+.grid-floor::before {
+  content: "";
+  position: absolute;
+  inset: -20% 0 0 0;
+  background:
+    /* vertical lines */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 60px,
+      var(--grid-line) 60px,
+      var(--grid-line) 61px
+    ),
+    /* horizontal lines */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 60px,
+      var(--grid-line) 60px,
+      var(--grid-line) 61px
+    );
+  transform: rotateX(60deg) translateY(20%);
+  transform-origin: center bottom;
+  /* animate the lines slowly to give the impression of forward motion */
+  animation: floor-drift 12s linear infinite;
+}
+@keyframes floor-drift {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 0 60px, 0 60px; }
+}
+
+/* Reduce-motion users get a static floor */
+@media (prefers-reduced-motion: reduce) {
+  .grid-floor::before { animation: none; }
+}
+
+/* ─── music player scrub bar ─────────────────────────────────────────────── *
+ * Used by <MusicPlayer>. We hide the default browser slider chrome and paint
+ * our own track + thumb so it matches the void/purple/pink palette.
+ */
+input.tau-scrub {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 16px;
+}
+input.tau-scrub::-webkit-slider-runnable-track {
+  height: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--purple);
+  border-radius: 0;
+}
+input.tau-scrub::-moz-range-track {
+  height: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--purple);
+  border-radius: 0;
+}
+input.tau-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  background: var(--pink);
+  box-shadow: 0 0 8px var(--glow-pink);
+  border: 1px solid var(--void);
+  border-radius: 0;
+  cursor: pointer;
+}
+input.tau-scrub::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--pink);
+  box-shadow: 0 0 8px var(--glow-pink);
+  border: 1px solid var(--void);
+  border-radius: 0;
+  cursor: pointer;
+}
+input.tau-scrub:disabled::-webkit-slider-thumb { opacity: 0.3; cursor: not-allowed; }
+input.tau-scrub:disabled::-moz-range-thumb     { opacity: 0.3; cursor: not-allowed; }
+
+/* ─── blink ──────────────────────────────────────────────────────────────── */
+/* Used by the "now playing"/"live" indicator dots in the header */
+@keyframes blink {
+  0%, 49%  { opacity: 1; }
+  50%, 100% { opacity: 0.2; }
+}
+.blink { animation: blink 1.1s steps(2, end) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .blink { animation: none; opacity: 1; }
+}

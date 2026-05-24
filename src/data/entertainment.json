@@ -1,0 +1,63 @@
+{
+  "shows": {
+    "currently": [
+      "breaking bad (rewatch)"
+    ],
+    "favorites": [
+      "breaking bad",
+      "evangelion",
+      "flcl",
+      "adventure time"
+    ],
+    "backlog": [
+      "chainsaw man",
+      "stein's gate",
+      "paranoia agent"
+    ],
+    "completed": [
+      "pluribus"
+    ]
+  },
+  "games": {
+    "currently": [
+      "breath of the wild",
+      "sekiro (replay)",
+      "guilty gear strive",
+      "elden ring"
+    ],
+    "favorites": [
+      "goldeneye n64",
+      "mortal kombat trilogy"
+    ],
+    "backlog": [
+      "disco elysium"
+    ],
+    "completed": []
+  },
+  "books": {
+    "currently": [
+      "chainsaw man",
+      "one piece",
+      "homestuck"
+    ],
+    "favorites": [
+      "one piece"
+    ],
+    "backlog": [
+      "hunter x hunter"
+    ],
+    "completed": []
+  },
+  "movies": {
+    "currently": [
+      "eternal sunshine of the spotless mind"
+    ],
+    "favorites": [
+      "perfect blue"
+    ],
+    "backlog": [
+      "porco rosso"
+    ],
+    "completed": []
+  }
+}

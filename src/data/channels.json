@@ -1,0 +1,10 @@
+{
+  "_comment": "YouTube channels for the /videos page. Each entry: {name, url?, id?}. `url` is what the name links to (open in new tab). `id` is the YouTube channel ID (UCxxxxx) used by the RSS aggregator — if empty the channel still shows in the list but doesn't contribute videos. Add via: pnpm tau channel add 'Channel Name' <url> [id]",
+  "channels": [
+    {
+      "name": "Benn Jordan",
+      "url": "https://www.youtube.com/@BennJordan",
+      "id": "UCshObcm-nLhbu8MY50EZ5Ng"
+    }
+  ]
+}

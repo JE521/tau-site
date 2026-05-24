@@ -1,0 +1,102 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# tau-site / guestbook-api  —  docker compose
+#
+# WHAT THIS FILE IS
+# A compose file is the recipe docker uses to bring up a group of related
+# containers as a single unit. Each `service:` entry becomes one container.
+# Everything below is read by `docker compose` and turned into running infra.
+#
+# THIS PROJECT HAS TWO SERVICES:
+#   1. tau-site       — nginx serving the static Next.js export. The site
+#                       itself: pages, photos, music, raw HTML shrines.
+#   2. tau-site-api   — Node + Express + SQLite. Only the guestbook needs a
+#                       live backend; everything else is static HTML.
+#
+# DEPLOY CONVENTIONS (goathouse server)
+#   • This file lives at:               /docker/tau-site/docker-compose.yml
+#   • Whole project source also lives:  /docker/tau-site/    (build context)
+#   • Persistent guestbook DB:          /mnt/fentuale/appdata/tau-site/guestbook.db
+#   • Traefik network (external):       traefik-net
+#   • Wildcard cert (htcusainc.info):   provisioned by acme.sh, served via
+#                                       traefik's file provider — so routers
+#                                       just say `tls=true`, no certresolver.
+#   • Middleware chain `secured@docker`:  crowdsec + headers + rate-limit + compress
+#                                       (defined on the main traefik container)
+#
+# COMMANDS
+#   docker compose build        — rebuild the images from source
+#   docker compose up -d        — bring services up in the background
+#   docker compose down         — stop and remove containers (keeps volumes)
+#   docker compose logs -f      — tail logs from all services
+#   docker compose ps           — show running containers in this stack
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  # ─────────────────────────────────────────────────────────────────────────
+  # tau-site — the static site behind nginx
+  # ─────────────────────────────────────────────────────────────────────────
+  tau-site:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tau-site:latest
+    container_name: tau-site
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - traefik-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-net"
+
+      # Router: anything to tau.htcusainc.info (that isn't /api/*) lands here.
+      - "traefik.http.routers.tau-site.rule=Host(`tau.htcusainc.info`)"
+      - "traefik.http.routers.tau-site.entrypoints=https"
+      - "traefik.http.routers.tau-site.tls=true"
+      - "traefik.http.routers.tau-site.middlewares=secured@docker"
+      - "traefik.http.routers.tau-site.priority=10"
+      - "traefik.http.services.tau-site.loadbalancer.server.port=80"
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # tau-site-api — guestbook backend (POST/GET /api/guestbook,  /api/guestbook.rss)
+  # ─────────────────────────────────────────────────────────────────────────
+  tau-site-api:
+    build:
+      context: ./guestbook-api
+      dockerfile: Dockerfile
+    image: tau-site-api:latest
+    container_name: tau-site-api
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      # Allow the production origin to POST from a browser.
+      CORS_ORIGINS: "https://tau.htcusainc.info"
+      # Path inside the container — see the volume mount below.
+      DB_PATH: /data/guestbook.db
+      # Used by the RSS feed for the <link> elements.
+      SITE_URL: "https://tau.htcusainc.info"
+    volumes:
+      # Map the persistent DB directory from the host into /data inside the
+      # container. The SQLite file survives container rebuilds because it
+      # lives on the host filesystem, not in the container's writable layer.
+      - /mnt/fentuale/appdata/tau-site/guestbook:/data
+    networks:
+      - traefik-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-net"
+
+      # Router: anything to tau.htcusainc.info/api/* lands here. The higher
+      # priority makes this rule win over the site's catch-all Host rule.
+      - "traefik.http.routers.tau-site-api.rule=Host(`tau.htcusainc.info`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.tau-site-api.entrypoints=https"
+      - "traefik.http.routers.tau-site-api.tls=true"
+      - "traefik.http.routers.tau-site-api.middlewares=secured@docker"
+      - "traefik.http.routers.tau-site-api.priority=100"
+      - "traefik.http.services.tau-site-api.loadbalancer.server.port=3001"
+
+networks:
+  traefik-net:
+    external: true

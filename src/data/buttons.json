@@ -1,0 +1,22 @@
+[
+  {
+    "alt": "tau",
+    "image": "/blinkies/tau-button.gif",
+    "url": "https://tau.htcusainc.info"
+  },
+  {
+    "alt": "neocities",
+    "image": "/blinkies/neocities.gif",
+    "url": "https://neocities.org"
+  },
+  {
+    "alt": "indie web",
+    "image": "/blinkies/indieweb.gif",
+    "url": "https://indieweb.org"
+  },
+  {
+    "alt": "anti corp",
+    "image": "/blinkies/anti-corp.gif",
+    "url": "#"
+  }
+]

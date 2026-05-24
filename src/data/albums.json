@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "all",
+    "label": "All",
+    "href": "/gallery/all",
+    "count": 3
+  },
+  {
+    "slug": "misc",
+    "label": "Misc",
+    "href": "/gallery/misc",
+    "count": 1
+  },
+  {
+    "slug": "projects",
+    "label": "Projects",
+    "href": "/gallery/projects",
+    "count": 1
+  },
+  {
+    "slug": "travel",
+    "label": "Travel",
+    "href": "/gallery/travel",
+    "count": 1
+  }
+]
