@@ -136,10 +136,11 @@ file backs which page.
 
 ## License
 
-The site code is yours to mess with however you like.
+The **source code** is [MIT](./LICENSE) — do anything with it.
 
-Site **content** (writing, photos, music) is © τ unless explicitly noted
-otherwise.
+The **site content** (writing, photography, music, hand-written shrines
+under `public/shrine/`) remains © Jadon Etuale, all rights reserved,
+unless explicitly noted otherwise.
 
 ---
 
