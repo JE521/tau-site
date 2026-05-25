@@ -67,7 +67,7 @@ Paginated archive of every post. Same data as the home feed
 ### `/projects` and `/projects/[id]` and `/projects/archive`
 
 * `/projects` — every non-archived project, grouped by status
-  (in-progress, planned, complete, shelved). In-progress ones are
+  (in-progress, backlog, complete, shelved). In-progress ones are
   promoted to the top.
 * `/projects/[id]` — per-project detail page with description, link
   buttons, and progress.

@@ -5,7 +5,7 @@ import { ask, askMulti, confirm, editInEditor, pick, c, println, ok, fail, info 
 import { iso } from "../lib/dates.mjs";
 
 const FILE = "src/data/projects.json";
-const STATUSES = ["in-progress", "planned", "complete", "shelved"];
+const STATUSES = ["in-progress", "backlog", "complete", "shelved"];
 
 export async function run([sub, ...rest]) {
   switch (sub) {
@@ -13,6 +13,7 @@ export async function run([sub, ...rest]) {
     case "list":     return cmdList();
     case "edit":     return cmdEdit(rest[0]);
     case "status":   return cmdStatus(rest[0], rest[1]);
+    case "backlog":  return cmdBacklog(rest[0]);
     case "progress": return cmdProgress(rest[0], rest[1]);
     case "link":     return cmdLink(rest);
     case "delete":
@@ -29,6 +30,8 @@ ${c.bold("tau project")} — projects
   ${c.cyan("list")}                           list every project with status
   ${c.cyan("edit")} ${c.muted("<id>")}                       open project body in $EDITOR
   ${c.cyan("status")} ${c.muted("<id> <status>")}          change status (${STATUSES.join(" | ")})
+  ${c.cyan("backlog")}                        list backlog projects
+  ${c.cyan("backlog")} ${c.muted("<id>")}                   shortcut: move <id> to backlog
   ${c.cyan("progress")} ${c.muted("<id> <0-100>")}         change progress %
   ${c.cyan("link add")} ${c.muted("<id> \"<label>\" <url>")}     add an external link (repo, demo, etc.)
   ${c.cyan("link remove")} ${c.muted("<id> \"<label>\"")}       remove a link by label
@@ -191,4 +194,27 @@ async function cmdDelete(id) {
   projects.splice(i, 1);
   save(projects);
   ok(`deleted ${c.purple(id)}`);
+}
+
+function cmdBacklog(id) {
+  // No arg → list every backlog project.
+  if (!id) {
+    const projects = load();
+    const backlog = projects.filter((p) => p.status === "backlog");
+    if (backlog.length === 0) {
+      println(c.muted("(backlog is empty)"));
+      return;
+    }
+    println(c.bold("backlog:"));
+    for (const p of backlog) {
+      println(
+        "  " + c.purple(p.id.padEnd(28)) + "  " +
+        c.muted(String(p.progress).padStart(3) + "%") + "  " +
+        p.blurb
+      );
+    }
+    return;
+  }
+  // Arg → shortcut for: status <id> backlog
+  return cmdStatus(id, "backlog");
 }

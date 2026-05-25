@@ -17,7 +17,7 @@ const STATUS_STYLE: Record<ProjectStatus, string> = {
   "in-progress": "text-pink border-pink",
   complete:     "text-cyan border-cyan",
   shelved:      "text-text-muted border-text-muted",
-  planned:      "text-purple border-purple",
+  backlog:      "text-purple border-purple",
 };
 
 export function ProjectCard({ project: p }: { project: Project }) {

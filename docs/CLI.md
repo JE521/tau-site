@@ -65,7 +65,9 @@ The home page shows the latest 3; the full archive is paginated at
 tau project add                    interactive: title, summary, status
 tau project list                   list with id + status + progress
 tau project edit <id>              edit description in $EDITOR
-tau project status <id> <status>   set: in-progress | planned | complete | shelved
+tau project status <id> <status>   set: in-progress | backlog | complete | shelved
+tau project backlog                list every project currently in the backlog
+tau project backlog <id>           shortcut for `status <id> backlog`
 tau project progress <id> <pct>    set 0..100
 tau project link <id> add <label> <url>
 tau project link <id> remove <label>

@@ -7,10 +7,10 @@ import { ProjectCard } from "@/components/ProjectCard";
 
 export const metadata = { title: "/projects/archive — τ" };
 
-const GROUP_ORDER: ProjectStatus[] = ["in-progress", "planned", "complete", "shelved"];
+const GROUP_ORDER: ProjectStatus[] = ["in-progress", "backlog", "complete", "shelved"];
 const GROUP_LABEL: Record<ProjectStatus, string> = {
   "in-progress": "in progress",
-  planned:       "planned",
+  backlog:       "backlog",
   complete:      "complete",
   shelved:       "shelved",
 };

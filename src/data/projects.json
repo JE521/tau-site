@@ -10,6 +10,6 @@
       "indie-web"
     ],
     "updated": "2026-05-24T04:11:25-04:00",
-    "body": "next.js with static export. everything lives in src/data/ as flat JSON — the home feed, projects (this), the /now page, videos, entertainment, eventually photos and music. the build script regenerates the YouTube channel aggregator and an RSS feed.\n\nno tracking. no analytics. no third-party CDN. served from a small docker container behind nginx and traefik on a server in my house.\n\nnext: a CLI tool so i can post, update /now, and add projects without opening an editor. then the guestbook backend. then a few real shrines."
+    "body": "next.js with static export. everything lives in src/data/ as flat JSON \u2014 the home feed, projects (this), the /now page, videos, entertainment, eventually photos and music. the build script regenerates the YouTube channel aggregator and an RSS feed.\n\nno tracking. no analytics. no third-party CDN. served from a small docker container behind nginx and traefik on a server in my house.\n\nnext: a CLI tool so i can post, update /now, and add projects without opening an editor. then the guestbook backend. then a few real shrines."
   }
 ]

@@ -8,7 +8,7 @@
 
 import data from "./projects.json";
 
-export type ProjectStatus = "in-progress" | "complete" | "shelved" | "planned";
+export type ProjectStatus = "in-progress" | "complete" | "shelved" | "backlog";
 
 export type ProjectLink = { label: string; url: string };
 
@@ -27,10 +27,10 @@ export type Project = {
 export const PROJECTS: Project[] = data as Project[];
 
 /* Ordering used on the /projects landing page. In-progress first, then
- * planned, complete, shelved. Within a group, most recently updated first. */
+ * backlog, complete, shelved. Within a group, most recently updated first. */
 const STATUS_PRIORITY: Record<ProjectStatus, number> = {
   "in-progress": 0,
-  planned:      1,
+  backlog:      1,
   complete:     2,
   shelved:      3,
 };

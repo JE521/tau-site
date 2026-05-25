@@ -51,7 +51,7 @@ export function getRecentEvents(limit = 5): FeedEvent[] {
     const verb =
       proj.status === "complete" ? "finished"     :
       proj.status === "shelved"  ? "shelved"      :
-      proj.status === "planned"  ? "planning"     :
+      proj.status === "backlog"  ? "backlogged"   :
                                    "working on";
     events.push({
       iso: proj.updated,
